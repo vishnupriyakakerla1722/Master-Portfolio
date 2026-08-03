@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Full-Stack Developer World</title>
+
+    <!-- 🎨 CSS VISUAL STYLING (SIMPLICITY FORMAT, PURE WHITE BACKGROUND, FULL WIDTH) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff; /* Solid pure white background */
+            color: #1a202c;
+            line-height: 1.6;
+            width: 100%; /* Full bleed layout width */
+        }
+
+        header {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 15px 20px;
+            width: 100%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .header-links a {
+            color: #ffffff;
+            text-decoration: underline;
+            font-size: 0.9rem;
+            margin-left: 15px;
+            font-weight: 600;
+        }
+
+        .header-links a:hover {
+            color: #3b82f6;
+        }
+
+        main {
+            width: 100%;
+            padding: 20px; /* Internal cushion only, no wasteful side padding blocks */
+        }
+
+        /* Landscape Title Headers Spanning the Whole Page */
+        .landscape-title {
+            width: 100%;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            padding: 12px 15px;
+            font-size: 1.3rem;
+            border-left: 5px solid #3b82f6;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* 🎛️ 7-Department Skills Grid Layout */
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .dept-box {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #3b82f6;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .dept-box h3 {
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .dept-box p {
+            font-size: 0.85rem;
+            color: #4a5568;
+            margin-bottom: 4px;
+        }
+
+        /* 📁 4-Row Projects Stack Layout */
+        .projects-stack-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .project-row-box {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #10b981;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .project-row-box h3 {
+            font-size: 1.15rem;
+            color: #1e293b;
+        }
+
+        .project-row-box p {
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .highlight-card {
+            border-left: 5px solid #2563eb;
+            background-color: #fafbfc;
+        }
+
+        .non-tech-card {
+            border-left: 5px solid #f59e0b;
+        }
+
+        /* Dynamic Console Output Screen for Milestone App */
+        .console-log-screen {
+            background-color: #1e293b;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            max-height: 180px;
+            overflow-y: auto;
+            border: 1px solid #334155;
+        }
+
+        .log-entry-row {
+            margin-bottom: 5px;
+            border-bottom: 1px dashed #334155;
+            padding-bottom: 4px;
+        }
+
+        /* Mini-button designs matching your look */
+        .btn {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.2s ease;
+            margin-top: 12px;
+            text-align: center;
+            width: fit-content;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 🌐 INTEGRATED ACTIVE CONTACT NETWORKS -->
+    <header>
+        <nav>
+            <h2>Kakerla Vishnu Priya</h2>
+            <div class="header-links">
+                <a href="https://linkedin.com/in/vishnupriya-kakerla" class="profile-badge" target="_blank">
+                    🌐 LinkedIn Connect
+                </a>
+                <a href="https://github.com/vishnupriyakakerla1722" class="profile-badge github-badge" target="_blank">
+                    🐙 GitHub Repositories
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SECTION 1: CORE DEPARTMENTS KNOWLEDGE SYSTEM (7 Complete Cards) -->
+        <h2 class="landscape-title">🛠️ Technical Knowledge Modules</h2>
+        
+        <div class="department-grid">
+            <!-- 1. Core Java -->
+            <div class="dept-box" style="border-top-color: #ea0c86;">
+                <h3>☕ 1. Core Java</h3>
+                <p>Conditional structures: <code>if-else</code> routing</p>
+                <p>Loop algorithms: Data tracking <code>for</code> loops</p>
+                <p>Memory state arrays sorting logic</p>
+                <a href="../Core-Java/" class="btn btn-sm">Open Backend Files</a>  
+            </div>
+
+            <!-- 2. Advanced Java -->
+            <div class="dept-box" style="border-top-color: #dc9626;">
+                <h3>📂 2. Advanced Java</h3>
+                <p>Relational database linkage via JDBC driver</p>
+                <p>Dynamic back-end Servlet control logic</p>
+                <p>Collections storage frameworks arrays</p>
+                <a href="../Advanced-Java/" class="btn btn-sm">Open Backend Files</a>  
+            </div>
+
+            <!-- 3. HTML5 -->
+            <div class="dept-box" style="border-top-color: #26e3d0;">
+                <h3>🌐 3. HTML5 Semantics</h3>
+                <p>Document tree layout element paths</p>
+                <p>Accessibility compliance guidelines mapping</p>
+                <p>Modular structural template code blocks</p>
+                <a href="../HTML5-Projects/" class="btn btn-sm">Open Backend Files</a>  
+            </div>
+
+            <!-- 4. CSS3 -->
+            <div class="dept-box" style="border-top-color: #f9da11;">
+                <h3>🎨 4. CSS3 Styles</h3>
+                <p>Responsive sizing frameworks with Flexbox</p>
+                <p>Isolating box model interior paddings</p>
+                <p>Multi-column grid element alignments</p>
+                <a href="../" class="btn btn-sm">Open Backend Files</a>  
+            </div>
+
+            <!-- 5. MySQL -->
+            <div class="dept-box" style="border-top-color: #3b82f6;">
+                <h3>🐬 5. MySQL Database</h3>
+                <p>Relational data modeling table schemas</p>
+                <p>Structured query string filter pipelines</p>
+                <p>Persistent user metadata record parameters</p>
+                <a href="../MySQL-Database/" class="btn btn-sm">Open Backend Files</a>  
+            </div>
+
+            <!-- 6. Spring Boot -->
+            <div class="dept-box" style="border-top-color: #8016a3;">
+                <h3>🌱 6. Spring Boot</h3>
+                <p>RESTful web system controller services</p>
+                <p>Automated framework dependency injection</p>
+                <p>Object-relational mapping tracking scripts</p>
+                <a href="../Spring-Boot/" class="btn btn-sm">Open Backend Files</a>  
+            </div>
+
+            <!-- 7. React.js -->
+            <div class="dept-box" style="border-top-color: #b85c7e;">
+                <h3>⚛️ 7. React.js</h3>
+                <p>Component-driven frontend design interfaces</p>
+                <p>Real-time page render lifecycles hooks</p>
+                <p>Dynamic data synchronization states</p>
+                <a href="../React-JS/" class="btn btn-sm">Open Backend Files</a>  
+            </div>
+        </div>
+        <!-- SECTION 2: SEQUENTIAL PROJECTS STACK (Track My Prep under Food Dashboard) -->
+        <h2 class="landscape-title">🚀 Projects Registry Workspace</h2>
+        
+        <div class="projects-stack-container">
+            
+            <!-- Project 1: Master Portfolio Layout -->
+            <div class="project-row-box">
+                <h3>1. Master Portfolio</h3>
+                <p>Centralized engineering layout application architecture configured to consolidate version-controlled source files and academic milestones.</p>
+                <a href="../CSS3-Styling/webpage.html" class="btn">Explore Repository</a>
+
+            </div>
+
+            <!-- Project 2: Food Delivery Dashboard Interface -->
+            <div class="project-row-box">
+                <h3>2. Food Delivery Dashboard</h3>
+                <p>Component-driven interface optimized to present responsive visual priority menus and real-time dispatcher activity monitors.</p>
+                <a href="../Food-Dashboard/" class="btn">Explore Repository</a>
+            </div>
+
+            <!-- Project 3: Track My - Prep (Positioned exactly down beneath the dashboard card) -->
+            <div class="project-row-box highlight-card">
+                <h3>3. Track My – Prep Milestone Tracker</h3>
+                <p>Full-stack academic progress application utilizing in-memory Data Structures and Algorithms (DSA) connected to a persistent JDBC pipeline layer. Click below to execute a real-time data tracking state simulation inside memory.</p>
+                
+                <button class="btn" onclick="executeConsoleTrackingLog()" style="background-color: #2563eb;">
+                    🚀 Run In-Memory Tracker Engine
+                </button>
+
+                <div id="runtime-console-tray" class="console-log-screen">
+                    [SYSTEM READY] Awaiting tracker compilation trigger... Click the button above to log an in-memory milestone event.
+                </div>
+            </div>
+
+            <!-- Project 4: Harvest Hackers Start-Up -->
+            <div class="project-row-box non-tech-card">
+                <h3>4. Harvest Hackers</h3>
+                <p>Founded and spearheaded a scalable agricultural AI business ecosystem linking autonomous drone sensor arrays, IoT data matrix records, and visual RGB fields camera parameters.</p>
+                <a href="../Harvest-Hackers/" class="btn" style="background-color: #f59e0b;">Explore Repository</a>
+            </div>
+        </div>
+    </main>
+    <script>
+        const loggingMilestonesData = [
+            "Allocated target variables loop array data inside memory stack layers.",
+            "Opened persistent channel communication pipe using local JDBC pipelines.",
+            "Scrubbed active SQL command structures via secure parameter fields constraints.",
+            "Traversed custom in-memory Singly Linked List template nodes successfully.",
+            "Calculated DOM rendering tree setup latency speed parameters.",
+            "Pushed synchronized master project workspace metrics branch to GitHub profile tracking rules."
+        ];
+
+        let clickLogCounter = 0;
+
+        function executeConsoleTrackingLog() {
+            const consolePanel = document.getElementById('runtime-console-tray');
+            
+            // Clear baseline text block configuration on the absolute first click event
+            if (clickLogCounter === 0) {
+                consolePanel.innerHTML = '';
+            }
+
+            const currentTimestamp = new Date().toLocaleTimeString();
+            const milestoneIndex = clickLogCounter % loggingMilestonesData.length;
+            const logMessageContent = loggingMilestonesData[milestoneIndex];
+
+            // Construct structural line row elements with distinct success flags
+            const entryLineRow = document.createElement('div');
+            entryLineRow.className = 'log-entry-row';
+            entryLineRow.innerHTML = `<span style="color: #64748b;">[${currentTimestamp}]</span> <span style="color: #34d399; font-weight: bold;">[SUCCESS_STATE]</span> ${logMessageContent}`;
+            
+            // Prepend layout lines elements right at the top boundary shelf of the panel frame
+            consolePanel.insertBefore(entryLineRow, consolePanel.firstChild);
+            
+            clickLogCounter++;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Food Delivery Dashboard</title>
+    
+    <!-- =========================================================================
+    CSS3 STYLES: DEDICATED PANEL INTERFACE DESIGNS
+    ========================================================================= -->
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* CONTAINER LAYOUT */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #1e293b;
+            padding-bottom: 1rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.5rem;
+            color: #38bdf8;
+        }
+
+        .dashboard-header p {
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+
+        .dashboard-main {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+        }
+
+        /* PANEL DESIGNS */
+        .panel {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #334155;
+        }
+
+        .panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #f1f5f9;
+        }
+
+        /* FORM ELEMENTS */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+
+        /* BUTTONS */
+        .btn-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #0ea5e9;
+        }
+
+        .btn-complete {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: #10b981;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-complete:hover {
+            background-color: #059669;
+        }
+
+        /* METRICS BOX */
+        .metrics-box {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed #334155;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* THE QUEUE LIST ARCHITECTURE */
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .queue-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .queue-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 6px solid;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* DYNAMIC PRIORITY COLORS CODE */
+        .priority-1 {
+            background-color: #451a03;
+            border-color: #ef4444; /* Red badge edge */
+            color: #fecaca;
+        }
+
+        .priority-2 {
+            background-color: #422006;
+            border-color: #eab308; /* Yellow badge edge */
+            color: #fef08a;
+        }
+
+        .priority-3 {
+            background-color: #064e3b;
+            border-color: #10b981; /* Green badge edge */
+            color: #d1fae5;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            background-color: rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* MOBILE RESPONSIVE ENGINE */
+        @media (max-width: 768px) {
+            .dashboard-main {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Dashboard Container -->
+    <div class="dashboard-container">
+        
+        <!-- HEADER PANEL -->
+        <header class="dashboard-header">
+            <h1>🚀 Smart Dispatch Control Center</h1>
+            <p>Live Priority Queue Optimization (Pure HTML/CSS/JS)</p>
+        </header>
+
+        <!-- MAIN CONTENT: LEFT & RIGHT PANELS -->
+        <div class="dashboard-main">
+            
+            <!-- LEFT PANEL: ORDER INPUT FORM -->
+            <section class="panel form-panel">
+                <h2>📥 Intake New Order</h2>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="foodItem">Food Item Name:</label>
+                        <input type="text" id="foodItem" placeholder="e.g., Pepperoni Pizza, Ice Cream" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priorityLevel">Delivery Priority:</label>
+                        <select id="priorityLevel">
+                            <option value="3">Standard Delivery (Low)</option>
+                            <option value="2">Hot Food Priority (Medium)</option>
+                            <option value="1">🔥 Melting/VIP Express (Highest)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Dispatch Order</button>
+                </form>
+
+                <!-- Metrics Reporting Engine -->
+                <div class="metrics-box">
+                    <div class="metric-row">
+                        <span>Active Orders in Queue:</span>
+                        <span id="totalOrdersCount" style="color: #38bdf8; font-weight: bold;">0</span>
+                    </div>
+                    <button id="completeOrderBtn" class="btn-complete">Complete Top Order</button>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: THE LIVE LIVE QUEUE -->
+            <section class="panel queue-panel">
+                <h2>🛵 Live Optimized Driver Queue</h2>
+                <p class="subtitle">Next delivery is always at the top! (Sorted by Priority Value)</p>
+                
+                <!-- This empty list is where JavaScript will inject our live orders -->
+                <ul id="liveQueueList" class="queue-list">
+                    <!-- JavaScript will insert <li> tags here dynamically -->
+                </ul>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- =========================================================================
+    JAVASCRIPT CODE: CUSTOM DATA STRUCTURE PIPELINE AND DATA MANIPULATION
+    ========================================================================= -->
+    <script>
+        // THE DSA LOGIC: CUSTOM PRIORITY QUEUE ALGORITHM FROM SCRATCH
+        class PriorityQueue {
+            constructor() {
+                this.items = []; // Standard array acting as our queue memory storage
+            }
+
+            // ENQUEUE ALGORITHM (This is your main custom code piece for your teachers)
+            enqueue(foodName, priority) {
+                // 1. Create a standardized object structure for the data entry
+                const queueElement = {
+                    id: Date.now(), // Generate a unique identifier timestamp
+                    name: foodName,
+                    priority: Number(priority) // Smaller number means higher priority (1 = Highest, 3 = Lowest)
+                };
+
+                let isAdded = false;
+
+                // 2. Loop through the active queue to see where our element belongs
+                for (let i = 0; i < this.items.length; i++) {
+                    // If the incoming item priority value is smaller than current slot item priority value, insert it right here
+                    if (queueElement.priority < this.items[i].priority) {
+                        this.items.splice(i, 0, queueElement); // Insert structural element at position i
+                        isAdded = true;
+                        break; // Stop loop once tracking slot position is determined
+                    }
+                }
+
+                // 3. Fallback: If it has the lowest priority, push it directly to the bottom end
+                if (!isAdded) {
+                    this.items.push(queueElement);
+                }
+            }
+
+            // DEQUEUE ALGORITHM (Removes the top prioritized item when delivery finishes)
+            dequeue() {
+                if (this.isEmpty()) return null;
+                return this.items.shift(); // Native shift method drops array slot index zero item
+            }
+
+            isEmpty() {
+                return this.items.length === 0;
+            }

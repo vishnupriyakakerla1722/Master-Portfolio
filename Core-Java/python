@@ -1,0 +1,155 @@
+import collections
+import collections.abc
+from pptx import Presentation
+from pptx.util import Inches, Pt
+from pptx.dml.color import RGBColor
+from pptx.enum.text import PP_ALIGN
+from pptx.enum.shapes import MSO_SHAPE
+
+# Initialize presentation with 16:9 widescreen layout
+prs = Presentation()
+prs.slide_width = Inches(13.333)
+prs.slide_height = Inches(7.5)
+
+# Color scheme definitions
+COLOR_BG = RGBColor(248, 250, 252)       # Light grey/blue background
+COLOR_PRIMARY = RGBColor(30, 41, 59)     # Dark Slate Blue for main text/headers
+COLOR_ACCENT = RGBColor(15, 118, 110)    # Teal for visual anchor boundaries
+COLOR_MUTED = RGBColor(71, 85, 105)      # Slate gray for takeaways/subtext
+COLOR_BOX_BG = RGBColor(241, 245, 249)   # Slightly darker grey for image container
+
+# Slide content definition dictionary
+slides_data = [
+    {
+        "title": "Understanding Image Filtering and Spatial Kernels",
+        "bullets": [
+            "Foundations of classical computer vision techniques.",
+            "Moving efficiently from raw pixels to meaningful features.",
+            "Intuitive conceptual breakdown without complex calculus.",
+            "Bridging traditional processing with modern deep learning."
+        ],
+        "takeaway": "Real-World Connection: Every digital camera utilizes these core concepts instantly after you press the shutter button to clean up and sharpen your photos.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nSplit graphic showing a raw, noisy image on the left transforming into a clean, enhanced image on the right."
+    },
+    {
+        "title": "Enhancing and Extracting Visual Data",
+        "bullets": [
+            "Images are naturally noisy due to lighting and sensor limitations.",
+            "Filtering removes unwanted grain and sharpens details.",
+            "It isolates crucial structural shapes, corners, and textures.",
+            "It prepares raw images for advanced AI detection tools."
+        ],
+        "takeaway": "Real-World Connection: Medical imaging systems use noise filters to make tiny structures clearer for doctors reading X-rays or CT scans.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nSide-by-side comparison of a low-light photograph before and after digital noise reduction."
+    },
+    {
+        "title": "Simple Combinations of Pixel Neighborhoods",
+        "bullets": [
+            "Pixels are rarely evaluated entirely on their own matrix index.",
+            "A linear filter changes a target pixel based on its neighbors.",
+            "The new pixel value is a mathematically weighted sum of the old ones.",
+            "Predictable behavior makes it highly efficient to compute."
+        ],
+        "takeaway": "Real-World Connection: Adjusting the brightness slider on your phone scales all pixels uniformly, while a linear filter shifts them dynamically based on context.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nGrid diagram highlighting a single target pixel surrounded by its immediate 8 neighbors."
+    },
+    {
+        "title": "Kernel or Mask Concept: The Small Grid Guide",
+        "bullets": [
+            "A kernel is a small matrix, typically 3x3 or 5x5.",
+            "It holds static numbers that act as individual multipliers.",
+            "The mathematical center of the grid aligns over the target pixel.",
+            "Changing the grid numbers shifts the entire filter effect completely."
+        ],
+        "takeaway": "Real-World Connection: Think of a kernel like a specialized lens filter; swapping the grid numbers is identical to changing physical glass lenses on a DSLR camera.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\n3D block diagram showing a tiny 3x3 number matrix floating directly above a larger pixel grid."
+    },
+    {
+        "title": "Scanning the Image Step-by-Step",
+        "bullets": [
+            "The kernel starts at the absolute top-left corner of the image.",
+            "It multiplies matching pixel values and adds them together.",
+            "The single resulting number becomes the updated pixel value.",
+            "The window slides right and down until it maps everything."
+        ],
+        "takeaway": "Real-World Connection: This scanning motion operates exactly like reading a book line-by-line, analyzing words within your immediate field of view.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nMulti-frame graphic showing a highlighted square sliding smoothly across an image grid from left to right."
+    },
+    {
+        "title": "Handling the Edge Dilemma with Padding",
+        "bullets": [
+            "The kernel center cannot sit directly on structural edge pixels.",
+            "Without a calculated fix, the output image shrinks slightly.",
+            "Solution: Pad the outer boundaries with extra proxy pixels.",
+            "Common choices include adding zeros or repeating edge colors."
+        ],
+        "takeaway": "Real-World Connection: Cropping artifact prevention ensures that the edges of your Instagram photos do not mysteriously turn black or blurry during processing.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nA pixel matrix with a distinct dark border of zeros added all the way around its original perimeter."
+    },
+    {
+        "title": "Convolution: Flipping the Kernel for Math Unity",
+        "bullets": [
+            "Convolution mathematically requires flipping the kernel horizontally and vertically.",
+            "This dual flip ensures proper structural directional consistency.",
+            "Essential for maintaining specific associative mathematical properties.",
+            "Output tracks changes accurately regardless of image orientation."
+        ],
+        "takeaway": "Real-World Connection: Advanced optical simulation tools require true convolution to model how light scatters through physical camera lenses accurately.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nDiagram showing an asymmetrical arrow pattern inside a kernel grid rotating 180 degrees before calculating."
+    },
+    {
+        "title": "Correlation: Direct Matching Without Flipping",
+        "bullets": [
+            "Correlation places the kernel directly over the targeted pixel patch.",
+            "No flipping or structural rotating steps are required at run time.",
+            "It directly measures the exact likeness between the kernel and image.",
+            "Easier to visualize intuitively as a direct stencil or template match."
+        ],
+        "takeaway": "Real-World Connection: Industrial barcode scanners use direct correlation to quickly find and match specific marker patterns on shipping boxes.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nA template grid matching exactly over an identical underlying pattern in an image, lighting up to indicate a perfect match."
+    },
+    {
+        "title": "Convolution vs. Correlation Differences",
+        "bullets": [
+            "Convolution flips the kernel completely; correlation uses it exactly as-is.",
+            "Results are identical if the spatial kernel is perfectly symmetrical.",
+            "They yield inverted outputs if the kernel is structurally asymmetrical.",
+            "Deep learning libraries often use correlation but label it convolution."
+        ],
+        "takeaway": "Real-World Connection: While software engineers talk about 'convolutional layers,' the underlying hardware code is frequently executing simple correlation for speed.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nComparative table layout contrasting Symmetrical Kernels (identical outputs) with Asymmetrical Kernels (opposite direction outputs)."
+    },
+    {
+        "title": "Common Kernels: One Toolbox, Many Effects",
+        "bullets": [
+            "The identical engine produces entirely different visual outcomes.",
+            "The magic lies completely within the numbers chosen inside the kernel.",
+            "Uniform fractional numbers smooth out and blur sharp details.",
+            "Contrasting positive and negative numbers emphasize regional edges."
+        ],
+        "takeaway": "Real-World Connection: Photo editing apps consolidate multiple complex kernel variations into simple user buttons named 'Blur,' 'Detail,' or 'Structure.'",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nA single input image branching out into three distinct output results: blurred, sharpened, and outlined."
+    },
+    {
+        "title": "Box Blur: Averaging Out the Details",
+        "bullets": [
+            "Every single array value inside this kernel is completely identical.",
+            "It replaces the center pixel with a simple neighborhood average.",
+            "It eliminates fine high-frequency detail and random background grain.",
+            "Creates a distinct, slightly blocky blur effect across edges."
+        ],
+        "takeaway": "Real-World Connection: Censoring tools use heavy box blurs to quickly obscure sensitive items like license plates or faces in broadcast videos.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nA 3x3 grid entirely filled with the fraction 1/9 sitting next to a softly blurred sample photo."
+    },
+    {
+        "title": "Gaussian Blur: Smooth, Natural Blurring",
+        "bullets": [
+            "Pixels closer to the center get exponentially higher weights.",
+            "Pixels further away contribute very little to the local average.",
+            "Simulates how organic human eyes look at out-of-focus elements.",
+            "Avoids the harsh, square grid artifacts seen in standard box blurs."
+        ],
+        "takeaway": "Real-World Connection: Smartphone portrait modes use Gaussian blurs to create a soft, cinematic background drop that highlights the main subject.",
+        "placeholder_text": "[ VISUAL PLACEHOLDER ]\nA 3D bell-curve graph sitting directly over a kernel matrix to illustrate the smooth weight distribution."
+    },
+    {
